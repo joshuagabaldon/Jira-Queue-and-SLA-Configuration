@@ -10,6 +10,8 @@ This lab builds upon the [Jira Environment and Portal Setup](https://github.com/
 
 ## Environments and Technologies Used
 
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jira/jira-original-wordmark.svg" width="50" />
+
 - Jira Service Management (Cloud)
 - Jira Query Language (JQL)
 - IT Service Management (ITSM)
