@@ -2,11 +2,9 @@
 
 ## Project Overview
 
-In this lab, I configured a custom ticket queue and Service Level Agreements (SLAs) within Jira Service Management to simulate how an IT support team organizes, prioritizes, and monitors incoming support requests.
+In this lab, I configured a custom ticket queue and Service Level Agreements (SLAs) within Jira Service Management to establish a structured approach to ticket organization, prioritization, and service performance monitoring.
 
-The objective was to establish a structured ticket management environment where technicians can identify unassigned requests, prioritize incidents based on urgency, and monitor response and resolution deadlines.
-
-This project builds upon my previous [Jira Environment and Portal Setup](https://github.com/joshuagabaldon/Jira-Environment-and-Portal-Setup) lab.
+This lab builds upon the [Jira Environment and Portal Setup](https://github.com/joshuagabaldon/Jira-Environment-and-Portal-Setup) project.
 
 ---
 
@@ -16,113 +14,70 @@ This project builds upon my previous [Jira Environment and Portal Setup](https:/
 - Jira Query Language (JQL)
 - IT Service Management (ITSM)
 - Service Level Agreements (SLAs)
-- Ticket Queue Management
 
 ## Lab Objectives
 
 - Create a custom queue for unassigned support tickets.
-- Configure JQL filters to organize incoming requests.
-- Customize queue columns to display relevant ticket information.
+- Configure JQL filtering and sorting criteria.
+- Customize queue columns for ticket visibility.
 - Establish priority-based response and resolution targets.
-- Configure SLA start and stop conditions.
-- Validate SLA functionality using simulated support tickets.
-
----
-
-## Table of Contents
-
-- [1. Custom Ticket Queue Configuration](#1-custom-ticket-queue-configuration)
-- [2. Queue Column Customization](#2-queue-column-customization)
-- [3. Queue Validation](#3-queue-validation)
-- [4. Time to First Response](#4-time-to-first-response)
-- [5. Time to Resolution](#5-time-to-resolution)
-- [6. SLA Conditions](#6-sla-conditions)
-- [7. SLA Monitoring and Validation](#7-sla-monitoring-and-validation)
-- [8. Skills Demonstrated](#8-skills-demonstrated)
+- Configure SLA timer conditions.
+- Validate SLA functionality through simulated support requests.
 
 ---
 
 ## 1. Custom Ticket Queue Configuration
 
-### Creating an Unassigned Tickets Queue
+I created a custom queue named **Unassigned Tickets** within the IT Help Desk service space to centralize incoming requests that have not yet been assigned to a technician.
 
-In a help desk environment, incoming support requests must be monitored to ensure that tickets are acknowledged and assigned to available technicians.
-
-I created a custom queue named **Unassigned Tickets** within the IT Help Desk service space. This queue provides technicians with a centralized view of unresolved requests that have not yet been assigned.
-
-### Configuring Jira Query Language (JQL)
-
-I switched from the basic filtering interface to JQL to establish more specific filtering criteria.
-
-The following query was configured:
+Using Jira Query Language (JQL), I configured the following filtering criteria:
 
 ```sql
 assignee IS EMPTY AND resolution IS EMPTY ORDER BY created ASC
 ```
 
-### JQL Query Breakdown
-
-| JQL Expression | Purpose |
+| JQL Expression | Function |
 |---|---|
-| `assignee IS EMPTY` | Displays tickets that have no assigned technician. |
-| `AND` | Requires both filtering conditions to be satisfied. |
-| `resolution IS EMPTY` | Excludes tickets that already have a recorded resolution. |
+| `assignee IS EMPTY` | Displays tickets without an assigned technician. |
+| `resolution IS EMPTY` | Excludes tickets with a recorded resolution. |
 | `ORDER BY created ASC` | Displays the oldest tickets first. |
 
-The service space automatically limits the queue to the IT Help Desk project.
+This configuration helps technicians identify unattended requests and manage incoming workloads.
 
-Sorting tickets by creation date allows technicians to identify requests that have been waiting the longest while reviewing their priority and SLA deadlines.
+![Custom Queue Configuration](screenshots/01-queue-jql.png)
 
-![Custom Queue and JQL Configuration](screenshots/01-queue-jql.png)
-
-*Figure 1 — Configuring the Unassigned Tickets queue using Jira Query Language.*
-
-> **Real-World Application**
->
-> A dedicated unassigned queue helps support teams identify unattended requests, distribute workloads, and reduce the likelihood of tickets being overlooked.
+*Figure 1 — Creating the Unassigned Tickets queue using JQL.*
 
 ---
 
 ## 2. Queue Column Customization
 
-After establishing the filtering criteria, I customized the queue columns to provide technicians with relevant information during ticket triage.
+I customized the queue columns to provide technicians with relevant information during ticket triage.
 
-The goal was to allow technicians to evaluate incoming requests without opening each ticket individually.
+The configured columns included:
 
-### Configured Queue Columns
-
-| Column | Purpose |
+| Category | Columns |
 |---|---|
-| Issue Type | Identifies the category of work. |
-| Key | Provides a unique ticket identifier. |
-| Summary | Displays a brief description of the reported issue. |
-| Reporter | Identifies the customer who submitted the request. |
-| Assignee | Identifies the technician responsible for the ticket. |
-| Status | Displays the current stage of the ticket lifecycle. |
-| Created | Indicates when the request was submitted. |
-| Priority | Identifies the assigned urgency level. |
-| Time to Resolution | Displays the applicable resolution SLA information. |
-| Time to First Response | Displays the applicable initial response SLA information. |
+| Ticket Identification | Issue Type, Key, Summary |
+| User Information | Reporter, Assignee |
+| Ticket Management | Status, Created, Priority |
+| SLA Monitoring | Time to Resolution, Time to First Response |
 
-![Queue Column Configuration](screenshots/02-queue-columns.png)
+Adding SLA and priority columns allows technicians to review service deadlines directly from the queue.
 
-*Figure 2 — Customizing queue columns to improve ticket visibility and SLA monitoring.*
+![Queue Columns](screenshots/02-queue-columns.png)
 
-> **Real-World Application**
->
-> A technician beginning their shift can review incoming requests, identify urgent incidents, and determine which tickets require immediate attention.
+*Figure 2 — Configuring ticket visibility and SLA monitoring columns.*
 
 ---
 
 ## 3. Queue Validation
 
-To validate the custom queue, I submitted a simulated support request through the customer portal using the test customer account established in the previous lab.
+To verify the custom queue, I submitted a support request through the customer portal using a separate test account.
 
-I then returned to the technician interface and opened the Unassigned Tickets queue.
+I accessed the technician interface and confirmed that the incoming request appeared in the Unassigned Tickets queue.
 
-### Test Ticket Information
-
-| Field | Details |
+| Ticket Information | Details |
 |---|---|
 | Ticket ID | HELP-1 |
 | Reporter | Alex Morgan |
@@ -130,123 +85,53 @@ I then returned to the technician interface and opened the Unassigned Tickets qu
 | Assignee | Unassigned |
 | Status | Waiting for support |
 
-The ticket appeared in the custom queue, confirming that the newly submitted request satisfied the configured filtering criteria.
+![Queue Validation](screenshots/03-unassigned-queue.png)
 
-![Unassigned Ticket Verification](screenshots/03-unassigned-queue.png)
-
-*Figure 3 — Verifying that an incoming customer request appears in the Unassigned Tickets queue.*
-
-### Expected Queue Behavior
-
-- Newly submitted, unresolved tickets without an assignee appear in the queue.
-- Once assigned to a technician, a ticket no longer satisfies the unassigned filter.
-- Tickets with a recorded resolution are excluded.
-- Older requests appear before newer requests.
-
-These filtering rules help maintain an organized incoming support queue.
+*Figure 3 — Successfully receiving an unassigned customer request.*
 
 ---
 
-## 4. Time to First Response
+## 4. SLA Configuration — Time to First Response
 
-### Understanding Service Level Agreements
+I configured priority-based SLA goals to establish expected response times for incoming support requests.
 
-A Service Level Agreement (SLA) establishes measurable service expectations between an IT support team and its customers.
+Within the Service Level Agreements settings, I configured the **Time to First Response** metric using individual JQL conditions for each priority level.
 
-Within this lab, I configured two primary SLA metrics.
-
-| SLA Metric | Description |
-|---|---|
-| Time to First Response | Measures how long it takes for a customer to receive an initial qualifying response. |
-| Time to Resolution | Measures how long it takes to resolve a reported issue according to the configured conditions. |
-
-### Configuring Priority-Based Response Goals
-
-I accessed the Service Level Agreements configuration within Jira Service Management and configured response targets based on ticket priority.
-
-For the Highest priority level, I configured the following JQL condition:
+The following condition was used for the Highest priority:
 
 ```sql
 priority = Highest
 ```
 
-A **15-minute response target** was established for these requests.
+I assigned a 15-minute response target using the default 24/7 calendar.
 
-![Highest Priority Response SLA](screenshots/04-first-response-highest.png)
+![Highest Priority SLA](screenshots/04-first-response-highest.png)
 
-*Figure 4 — Configuring a 15-minute first-response target for Highest priority requests.*
+*Figure 4 — Configuring the Highest priority first-response target.*
 
-I continued configuring additional response targets for the remaining priority levels.
+I continued configuring response targets for the remaining priority levels.
 
-![First Response Priority Configuration](screenshots/05-first-response-priorities.png)
+![Response Priorities](screenshots/05-first-response-priorities.png)
 
-*Figure 5 — Establishing response targets for High, Medium, Low, and Lowest priority requests.*
-
-### Configured First-Response Targets
-
-| Priority | Response Target | Example Incident |
-|---|---|---|
-| 🔴 Highest | 15 Minutes | Organization-wide network outage |
-| 🟠 High | 30 Minutes | Department unable to access a critical application |
-| 🟡 Medium | 1 Hour | Individual workstation connectivity issue |
-| 🔵 Low | 4 Hours | Non-urgent printer assistance |
-| ⚪ Lowest | 8 Hours | General IT information request |
-
-**SLA Calendar:** 24/7 Calendar (Default)
-
-The 24/7 calendar allows SLA time to accumulate continuously, including weekends and hours outside a traditional business schedule.
-
-The incident examples illustrate potential priority assignments. In a production environment, priority would be determined by organizational policies, business impact, and urgency.
-
-> **Real-World Application**
->
-> If an entire department loses network connectivity, the support team should acknowledge the incident more quickly than a routine request for assistance. Priority-based response targets establish different expectations for these situations.
+*Figure 5 — Configuring additional priority-based response targets.*
 
 ---
 
-## 5. Time to Resolution
+## 5. SLA Configuration — Time to Resolution
 
-After configuring initial response targets, I established resolution goals to measure how long technicians have to restore service or resolve a reported issue.
+I configured the **Time to Resolution** metric to establish deadlines for resolving support requests based on their assigned priority.
 
-Resolution targets were configured separately from first-response targets because acknowledging a request and resolving the underlying problem are two different stages of the support process.
-
-### Highest, High, and Medium Priority Configuration
-
-I configured individual JQL conditions for each priority level and assigned the corresponding resolution target.
-
-```sql
-priority = Highest
-```
-
-```sql
-priority = High
-```
-
-```sql
-priority = Medium
-```
+Separate resolution targets were established to account for differences in incident urgency and operational impact.
 
 ![Resolution Targets](screenshots/06-resolution-highest-to-medium.png)
 
-*Figure 6 — Configuring resolution targets of 2, 4, and 8 hours.*
+*Figure 6 — Configuring Highest, High, and Medium resolution targets.*
 
-### Low and Lowest Priority Configuration
+![Additional Resolution Targets](screenshots/07-resolution-low-and-lowest.png)
 
-I continued configuring resolution goals for less urgent support requests.
+*Figure 7 — Configuring Low and Lowest resolution targets.*
 
-```sql
-priority = Low
-```
-
-```sql
-priority = Lowest
-```
-
-![Low Priority Resolution Targets](screenshots/07-resolution-low-and-lowest.png)
-
-*Figure 7 — Configuring 24-hour and 48-hour resolution targets.*
-
-### Complete SLA Configuration
+### Configured SLA Targets
 
 | Priority | First Response | Resolution |
 |---|---:|---:|
@@ -257,67 +142,39 @@ priority = Lowest
 | ⚪ Lowest | 8 Hours | 48 Hours |
 | All Remaining Work Items | 1 Hour | 8 Hours |
 
-These targets were established specifically for this simulated help desk environment.
+**Calendar:** 24/7 Calendar (Default)
 
-### Example Support Scenario
-
-An employee submits a Medium priority ticket at 9:00 AM reporting that their Windows 11 workstation cannot access websites.
-
-Using the configured SLA targets and assuming no timer pauses:
-
-| Event | Deadline |
-|---|---|
-| Ticket Submitted | 9:00 AM |
-| Initial Response Required | 10:00 AM |
-| Resolution Required | 5:00 PM |
-
-If the technician cannot resolve the issue within the established timeframe, escalation may be necessary to involve additional technical resources.
+These service targets were established specifically for the simulated IT help desk environment.
 
 ---
 
-## 6. SLA Conditions
+## 6. SLA Timer Conditions
 
-SLA conditions determine when Jira begins, pauses, and finishes measuring elapsed time.
+I reviewed and configured the conditions that determine when Jira begins and finishes measuring elapsed service time.
 
-I reviewed and configured the conditions responsible for tracking the resolution process.
+| Condition | Configuration |
+|---|---|
+| Start Counting | Issue Created |
+| Pause Counting | No condition configured |
+| Finish Counting | Entered Status: Completed |
 
 ![SLA Conditions](screenshots/08-sla-conditions.png)
 
-*Figure 8 — Reviewing SLA start, pause, and finish conditions.*
+*Figure 8 — Configuring SLA start and finish conditions.*
 
-### Configured Timer Conditions
-
-| Condition | Configuration | Function |
-|---|---|---|
-| Start | Issue Created | Begins measuring time when the request is created. |
-| Pause | No condition configured | Allows the timer to continue accumulating time. |
-| Finish | Entered Status: Completed | Stops the timer when the specified completion status is reached. |
-
-### Why SLA Conditions Matter
-
-Incorrectly configured conditions can cause inaccurate performance reporting.
-
-For example:
-
-- A timer that starts too late may underestimate the customer's waiting time.
-- A timer that continues after ticket completion may produce an unnecessary SLA breach.
-- A missing pause condition may allow time to accumulate while a technician is waiting for information from a customer.
-
-In a production environment, additional pause conditions could be configured for statuses such as Waiting for Customer, depending on organizational policies.
+Establishing timer conditions allows Jira to track elapsed service time throughout the ticket lifecycle.
 
 ---
 
 ## 7. SLA Monitoring and Validation
 
-### Monitoring an Active Support Ticket
+### Active Ticket Monitoring
 
-After configuring the SLA goals, I reviewed the SLA panel within a simulated support ticket to verify that Jira was displaying the applicable response and resolution targets.
+I accessed the SLA panel within a support ticket to verify that the configured response and resolution targets were being displayed.
 
-![Active SLA Monitoring](screenshots/09-active-sla-timer.png)
+![Active SLA Timer](screenshots/09-active-sla-timer.png)
 
-*Figure 9 — Monitoring an active resolution timer and a completed first-response target.*
-
-### Observed SLA Information
+*Figure 9 — Monitoring an active resolution countdown and completed first-response goal.*
 
 | Metric | Observed Result |
 |---|---|
@@ -327,73 +184,52 @@ After configuring the SLA goals, I reviewed the SLA panel within a simulated sup
 | Remaining Resolution Time | 7 Hours, 53 Minutes |
 | Resolution Timer | Active |
 
-The SLA panel displayed a green check mark for the first-response goal while the resolution timer continued counting down.
+The first-response goal was successfully met while the resolution countdown remained active.
 
-This demonstrates how the two SLA metrics can be tracked independently.
+### Resolution Verification
 
-### Verifying SLA Completion
+After resolving the support request, I reviewed the SLA panel to verify the final service performance results.
 
-After the support request was resolved, I reviewed the SLA panel again to verify the final results.
+![Resolved SLA Results](screenshots/10-resolved-sla-results.png)
 
-![Resolved SLA Verification](screenshots/10-resolved-sla-results.png)
+*Figure 10 — Verifying successful completion of both SLA targets.*
 
-*Figure 10 — Verifying successful SLA completion following ticket resolution.*
-
-### Final Validation Results
-
-| Validation Check | Result |
-|---|---|
-| Custom queue received an unassigned ticket | ✅ Passed |
-| Priority-based SLA goals configured | ✅ Passed |
-| First-response target displayed | ✅ Passed |
-| Resolution countdown displayed | ✅ Passed |
-| First-response target met on test ticket | ✅ Passed |
-| Resolution target met on test ticket | ✅ Passed |
-
-The resolved ticket displayed green check marks for both SLA metrics, with **7 hours and 49 minutes remaining** on the resolution target.
-
-This confirmed that the tested support request was handled within its assigned service targets.
+The resolved ticket displayed green check marks for both SLA metrics, with 7 hours and 49 minutes remaining on the resolution target.
 
 ---
 
-## 8. Skills Demonstrated
+## Validation Results
 
-### Jira Administration
+| Configuration | Result |
+|---|---|
+| Custom Ticket Queue | ✅ Verified |
+| JQL Filtering | ✅ Incoming ticket displayed |
+| Priority-Based SLA Goals | ✅ Configured |
+| First-Response Tracking | ✅ Verified |
+| Resolution Countdown | ✅ Verified |
+| SLA Completion | ✅ Both targets met |
 
-- Custom ticket queue configuration
+---
+
+## Skills Demonstrated
+
+- Jira Service Management Administration
 - Jira Query Language (JQL)
-- Queue filtering and sorting
-- Queue column customization
-- SLA goal configuration
-- SLA calendar configuration
-
-### IT Service Management
-
-- Incident prioritization
-- Ticket triage
-- Service level monitoring
-- Response and resolution management
-- SLA breach prevention
-- Support request validation
-
-### Technical Documentation
-
-- Configuration documentation
-- Screenshot-based validation
-- Technical process documentation
-- Simulated help desk scenarios
+- Custom Queue Configuration
+- Ticket Triage and Prioritization
+- SLA Configuration and Monitoring
+- Service Performance Validation
+- Technical Documentation
 
 ---
 
 ## Conclusion
 
-In this lab, I configured a custom ticket queue and priority-based Service Level Agreements within Jira Service Management.
+In this lab, I successfully configured a custom ticket queue and priority-based Service Level Agreements within Jira Service Management. Using JQL, I organized incoming support requests, established response and resolution targets, and validated SLA tracking through simulated support tickets.
 
-I used Jira Query Language to organize incoming requests, established response and resolution targets across five priority levels, and verified SLA tracking through simulated support activity.
+This project strengthened my understanding of how IT support teams prioritize incidents, manage workloads, maintain service accountability, and monitor ticket deadlines.
 
-This project strengthened my understanding of how IT support teams manage workloads, maintain accountability, prioritize incidents, and measure service performance.
-
-These configurations provide the foundation for ticket lifecycle management, incident resolution, and escalation workflows.
+These configurations establish the foundation for ticket lifecycle management, incident resolution, and escalation workflows.
 
 ---
 
@@ -401,4 +237,3 @@ These configurations provide the foundation for ticket lifecycle management, inc
 
 - [Jira Environment and Portal Setup](https://github.com/joshuagabaldon/Jira-Environment-and-Portal-Setup)
 - [Active Directory Home Lab](https://github.com/joshuagabaldon/JoshTech-Active-Directory-Lab)
-- [Windows 11 Domain Join and Authentication](https://github.com/joshuagabaldon/Windows-11-Domain-Join-Authentication)
